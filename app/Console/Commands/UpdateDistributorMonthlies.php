@@ -47,9 +47,9 @@ class UpdateDistributorMonthlies extends Command
             );
 
             // Kiểm tra điều kiện
-            $eligible = $bonusService->isEligible($distributor->id, $month, $year);
+            $eligible = $bonusService->isEligible($distributor, $month, $year);
 
-            // Update
+            // Update kết quả
             $monthly->update([
                 'is_eligible' => $eligible,
                 'updated_at'  => $now,
@@ -60,6 +60,7 @@ class UpdateDistributorMonthlies extends Command
 
         $this->info("✅ Đã cập nhật {$updated} bản ghi cho Tháng {$month}/{$year}");
 
+        // Cập nhật tình trạng mất danh hiệu nếu 5 tháng liên tiếp không đạt
         $bonusService->updateIneligibleDistributors($month, $year);
 
         return Command::SUCCESS;

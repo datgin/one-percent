@@ -15,7 +15,9 @@ class Distributor extends Model
         'phone',
         'address',
         'parent_id',
-        'level'
+        'level',
+        'has_title',
+        'is_ineligible'
     ];
 
     public function parent()
@@ -23,7 +25,7 @@ class Distributor extends Model
         return $this->belongsTo(Distributor::class, 'parent_id');
     }
 
-    public function childent()
+    public function children()
     {
         return $this->hasMany(Distributor::class, 'parent_id');
     }

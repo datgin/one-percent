@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreignId('parent_id')->nullable()->constrained('distributors')->cascadeOnDelete();
             $table->integer('level')->default(0);
 
+            $table->boolean('has_title')->default(false);
             $table->boolean('is_ineligible')->default(false);
 
             $table->timestamps();
